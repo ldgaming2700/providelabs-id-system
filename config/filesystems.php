@@ -29,6 +29,20 @@ return [
     */
 
     'disks' => [
+        'providelabs-backups' => [
+    'driver' => 's3',
+    'key' => env('PROVIDELABS_BACKUP_S3_KEY'),
+    'secret' => env('PROVIDELABS_BACKUP_S3_SECRET'),
+    'region' => env('PROVIDELABS_BACKUP_S3_REGION'),
+    'bucket' => env('PROVIDELABS_BACKUP_S3_BUCKET'),
+    'endpoint' => env('PROVIDELABS_BACKUP_S3_ENDPOINT'),
+    'use_path_style_endpoint' => env(
+        'PROVIDELABS_BACKUP_S3_PATH_STYLE',
+        true
+    ),
+    'visibility' => 'private',
+    'throw' => true,
+],
 
         'local' => [
             'driver' => 'local',

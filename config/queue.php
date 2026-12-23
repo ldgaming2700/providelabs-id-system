@@ -30,6 +30,14 @@ return [
     */
 
     'connections' => [
+        'providelabs-backup' => [
+    'driver' => 'database',
+    'connection' => env('DB_QUEUE_CONNECTION'),
+    'table' => env('DB_QUEUE_TABLE', 'jobs'),
+    'queue' => 'providelabs-backups',
+    'retry_after' => 1200,
+    'after_commit' => false,
+],
 
         'sync' => [
             'driver' => 'sync',
