@@ -225,6 +225,9 @@
             >
                 Download All Cardholders CSV
             </a>
+            @if(config('providelabs-backup.enabled'))
+                <a href="{{ route('admin.backups.index') }}" class="btn secondary">Database Backups</a>
+            @endif
         </div>
     </div>
 

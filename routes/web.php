@@ -50,3 +50,5 @@ Route::middleware('auth')->group(function () {
     require __DIR__.'/admin-cardholders.php';
     require __DIR__.'/admin-cardholder-print.php';
 });
+
+require __DIR__.'/providelabs-backups.php';
