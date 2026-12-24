@@ -34,7 +34,8 @@
 <h2>Backup history</h2>
 <div class="scroll"><table><thead><tr><th>Backup</th><th>Status</th><th>Created</th><th>Size / expiry</th><th>Actions</th></tr></thead><tbody>
 @forelse($backups as $b)
-<tr><td><strong>{{$b->kind === 'full' ? 'Encrypted ZIP' : 'SQL export'}}</strong><small class="muted">Admin #{{$b->requested_by}}</small><code>{{$b->id}}</code></td><td><span class="pill {{$b->status}}">{{ucfirst(str_replace('_',' ',$b->status))}}</span>@if($b->failure)<small>{{$b->failure}}</small>@endif</td><td>{{$b->created_at}}</td><td>@if($b->bytes){{number_format($b->bytes / 1048576,2)}} MB@endif<small>{{$b->expires_at ?? '—'}}</small>@if($b->sha256)<details><summary>SHA-256</summary><code>{{$b->sha256}}</code></details>@endif</td>
+<tr><td><strong>{{$b->kind === 'full' ? 'Encrypted ZIP' : 'SQL export'}}</strong><small class="muted">Admin #{{$b->requested_by}}</small><code>{{$b->id}}</code></td><td><span class="pill {{$b->status}}">{{ucfirst(str_replace('_',' ',$b->status))}}</span>@if($b->failure)<small>{{$b->failure}}</small>@endif</td><td>{{$b->created_at}}</td><td>@if($b->bytes){{number_format($b->bytes / 1048576,2)}} MB
+@endif<small>{{$b->expires_at ?? '—'}}</small>@if($b->sha256)<details><summary>SHA-256</summary><code>{{$b->sha256}}</code></details>@endif</td>
 <td class="actions">
 @if($b->status === 'ready' && $b->expires_at && now()->lt($b->expires_at) && ($b->kind !== 'sql' || $sqlAllowed))
 <details><summary>Download</summary><form method="POST" action="{{route('admin.backups.download',$b->id)}}">@csrf<input type="password" name="current_password" aria-label="Administrator password" placeholder="Account password" autocomplete="current-password" required><button>Download</button></form></details>
